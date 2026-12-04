@@ -2,7 +2,6 @@ import { useParams } from "react-router-dom";
 import { animations } from "../animations";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
-import NextCta from "../components/nextcta/nextcta";
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -23,9 +22,6 @@ export default function DemoPage() {
             className="bg-neutral-200 w-full text-neutral-50"
         >
             <Component />
-            {animation.sectionAfter &&
-                <NextCta />
-            }
          </main>
     )
 }
