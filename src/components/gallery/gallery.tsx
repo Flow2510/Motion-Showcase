@@ -12,9 +12,7 @@ export default function Gallery({ navigateWithTransition } : GalleryProps) {
     const containerRef = useRef<HTMLDivElement>(null)
     const itemslist = animations
     const wheelRef = useRef<HTMLDivElement>(null)
-    const modalRef = useRef<HTMLDivElement>(null)
     const cardsRef = useRef<(HTMLButtonElement | null)[]>([])
-    const [activeCard, setActiveCard] = useState<number | null>(null)
     const [screenWidth, setScreenWidth] = useState(window.innerWidth)
 
     useEffect(() => {
@@ -27,7 +25,7 @@ export default function Gallery({ navigateWithTransition } : GalleryProps) {
         return () => window.removeEventListener("resize", handleResize)
     }, [])
 
-    const radius = activeCard === null ? Math.min(window.innerWidth * 0.3, window.innerHeight * 0.3, 250) : Math.min(window.innerWidth * 0.3, window.innerHeight * 0.3, 250) * 2
+    const radius =  Math.min(window.innerWidth * 0.3, window.innerHeight * 0.3, 250)
 
     useGSAP(() => {
         if (!containerRef.current) return
@@ -70,7 +68,7 @@ export default function Gallery({ navigateWithTransition } : GalleryProps) {
 
     }, {
         scope: containerRef,
-        dependencies: [activeCard, screenWidth]
+        dependencies: [ screenWidth]
     })
 
     return(
@@ -83,7 +81,7 @@ export default function Gallery({ navigateWithTransition } : GalleryProps) {
                         ref={(el) => {
                             cardsRef.current[index] = el;
                         }}
-                        className='absolute w-12 h-12 md:h-25 md:w-25 gallery-card cursor-pointer active:cursor-grabbing flex items-center justify-center z-1'
+                        className='absolute w-15 h-12 md:h-25 md:w-30 gallery-card cursor-pointer active:cursor-grabbing flex items-center justify-center z-1'
                     >
                         <div className='h-full w-full inner-card'>
                             <img src={item.image} className='h-full w-full object-cover' alt="" />
