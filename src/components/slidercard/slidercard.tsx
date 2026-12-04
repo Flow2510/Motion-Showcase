@@ -1,16 +1,17 @@
-import { NavLink } from "react-router-dom"
-
 type CardProps = {
     readonly name: string;
     readonly image: string;
+    readonly navigateWithTransition: (path: string) => void
 }
 
-export default function SliderCard({ name, image } : CardProps){
+export default function SliderCard({ name, image, navigateWithTransition } : CardProps){
     return(
-        <NavLink to={`/animations/${name}`} className={'h-full w-full active:cursor-grabbing'} >
+        <button
+            onClick={() => navigateWithTransition(`/animations/${name}`)}
+            className={'h-full w-full active:cursor-grabbing cursor-pointer'} >
             <div className={'h-full w-full'}>
                 <img src={image} alt="" className={'h-full w-full object-cover'} />
             </div>
-        </NavLink>
+        </button>
     )
 }

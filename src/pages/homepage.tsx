@@ -1,15 +1,16 @@
 import { animations } from "../animations";
-import { NavLink } from "react-router-dom";
 import Slider from "../components/slider/slider";
 import Gallery from "../components/gallery/gallery";
+import FluidCursor from "../components/fluidcursor/fluidcursor";
 
 type Props = {
     readonly isDesktop: boolean;
     readonly displayMode: 'grid' | 'slider';
     readonly setDisplayMode: React.Dispatch<React.SetStateAction<"grid" | "slider">>
+    readonly navigateWithTransition: (path: string) => void
 }
 
-export default function HomePage({ isDesktop, displayMode, setDisplayMode } : Props) {
+export default function HomePage({ isDesktop, displayMode, setDisplayMode, navigateWithTransition } : Props) {
 
     return(
         <main
@@ -33,18 +34,8 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode } : Pr
                         Discover fluid animations, playful transitions and unique digital experiences 
                         designed to bring ideas to life.
                     </p>
-                    <div className="flex gap-5">
-                        <button className="border rounded-md px-3.5 py-2 uppercase text-xs font-bold flex gap-2.5 items-center cursor-pointer">
-                            <span>
-                                Link or button
-                            </span>
-                            <span>
-                                →
-                            </span>
-                        </button>
-                    </div>
                 </div>
-                <div className="absolute bottom-5 left-5 hidden gap-5 lg:flex">
+                <div className="absolute bottom-5 left-5 hidden gap-5 lg:flex z-10">
                     <a href="/">
                         <img src="/icons/logo.jpg" className="w-6 h-6 rounded-[3px]" alt="" aria-label="Go to my website"/>
                     </a>
@@ -60,13 +51,17 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode } : Pr
                 {isDesktop? 
                     <div className="h-full w-full">
                         {displayMode === 'grid' ?
-                            <Gallery />
+                            <Gallery 
+                                navigateWithTransition={navigateWithTransition}
+                            />
                         :
-                            <Slider />
+                            <Slider 
+                                navigateWithTransition={navigateWithTransition}
+                            />
                         }
                         <div className="absolute bottom-5 right-5 flex gap-5">
                             <button 
-                                className="flex flex-col gap-0.5 h-5 w-5 cursor-pointer duration-300" 
+                                className="flex flex-col gap-0.5 h-4 w-4 cursor-pointer duration-300" 
                                 onClick={() => setDisplayMode("slider")} 
                                 aria-label="Switch to slider view"
                                 style={{
@@ -84,7 +79,7 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode } : Pr
                                 </div>
                             </button>
                             <button 
-                                className="h-5 w-5 relative grid-cols-3 grid grid-rows-3 gap-px cursor-pointer duration-300" 
+                                className="h-4 w-4 relative grid-cols-3 grid grid-rows-3 gap-px cursor-pointer duration-300" 
                                 onClick={() => setDisplayMode("grid")} 
                                 aria-label="Switch to grid view"
                                 style={{
@@ -109,20 +104,24 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode } : Pr
                 :
                     <div className='grid gap-5 md:grid-cols-2 lg:grid-cols-1 lg:hidden p-5 pt-0'>
                         {animations.map((animation, index) => (                        
-                            <NavLink to={`/animations/${animation.name}`} key={animation.id + `${index}`} className='w-full slider-item'>
+                            <button
+                                onClick={() => navigateWithTransition(`/animations/${animation.name}`)}
+                                key={animation.id + `${index}`} className='w-full slider-item flex flex-col items-start cursor-pointer'
+                            >
                                 <div className='w-full aspect-1.5/1'>
                                     <img src={animation.image} className='w-full h-full object-cover' alt="" />
                                 </div>
                                 <div className='lg:hidden'>
                                     <h3 className='py-2.5 md:py-5 font-semibold'>
-                                    {animation.title}
+                                        {animation.title}
                                     </h3>
                                 </div>
-                            </NavLink>
+                            </button>
                         ))}
                     </div>
                 }
             </section>
+            <FluidCursor />
         </main>
     )
 }

@@ -3,13 +3,16 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { Draggable } from 'gsap/Draggable'
 import { animations } from '../../animations'
-import { NavLink } from 'react-router-dom'
 
-export default function Gallery() {
+type GalleryProps = {
+    readonly navigateWithTransition: (path: string) => void
+}
+
+export default function Gallery({ navigateWithTransition } : GalleryProps) {
     const containerRef = useRef<HTMLDivElement>(null)
     const itemslist = animations
     const wheelRef = useRef<HTMLDivElement>(null)
-    const modalRef = useRef<HTMLButtonElement>(null)
+    const modalRef = useRef<HTMLDivElement>(null)
     const cardsRef = useRef<(HTMLButtonElement | null)[]>([])
     const [activeCard, setActiveCard] = useState<number | null>(null)
     const [screenWidth, setScreenWidth] = useState(window.innerWidth)
@@ -70,61 +73,12 @@ export default function Gallery() {
         dependencies: [activeCard, screenWidth]
     })
 
-    const openModal = (index: number) => {
-        setActiveCard(prev => prev === index ? null : index)
-        gsap.to(wheelRef.current, {
-            rotation: 360,
-            ease: "power3.out",
-            duration:1
-        })
-        gsap.to(cardsRef.current, {
-            rotation: -360,
-            ease: "power3.out",
-            duration:1
-        })
-    }
-
-    const closeModal = () => {
-        setActiveCard(null)
-        gsap.to(wheelRef.current, {
-            rotation: -360,
-            ease: "power3.out",
-            duration:1
-        })
-        gsap.to(cardsRef.current, {
-            rotation: 360,
-            ease: "power3.out",
-            duration:1
-        })
-    }
-
-    useEffect(() => {
-        if (!cardsRef.current) return
-        
-        cardsRef.current.forEach((card) => {
-            gsap.to(card, {
-                opacity: () => {
-                    if (activeCard === null) return 1
-                    if (activeCard !== null) return 0.25
-                    
-                    return 1
-                },
-                duration: 0.25
-            })
-        })
-        gsap.to(modalRef.current, {
-            pointerEvents: activeCard === null ? "none" : "auto",
-            background: activeCard === null ? "transparent" : "#17171730",
-            backdropFilter: activeCard === null ? "" : "blur(3px)",
-        })
-    }, [activeCard])
-
     return(
         <div className="h-dvh w-full flex items-center justify-center relative" ref={containerRef}>
             <div className="w-full h-full flex items-center justify-center relative" ref={wheelRef}>
                 {itemslist.map((item, index) => (
                     <button
-                        onClick={() => openModal(index)}
+                        onClick={() => navigateWithTransition(`/animations/${item.name}`)}
                         key={`${item.id}` + `${index}`}
                         ref={(el) => {
                             cardsRef.current[index] = el;
@@ -136,25 +90,7 @@ export default function Gallery() {
                         </div>
                     </button>
                 ))}
-            </div>
-            <button className='fixed top-0 left-0 w-full h-dvh z-10 cursor-pointer flex items-center justify-center' ref={modalRef} onClick={closeModal}>
-                <div className='absolute w-1/2 h-full top-0 left-1/2'>
-                    {itemslist.map((item, index) => (
-                        <div 
-                            key={`${item.id}` + `${index}`}
-                            className='absolute top-1/2 left-1/2 -translate-1/2 duration-750'
-                            style={{
-                                width: radius,
-                                scale: index === activeCard? 1 : 0
-                            }}
-                        >
-                            <NavLink to={`/animations/${item.name}`} className='h-full w-full aspect-video'>
-                                <img src={item.image} alt={"alt"} className='w-full h-full object-cover'/>
-                            </NavLink>                            
-                        </div>
-                    ))}
-                </div>
-            </button>
+            </div>            
         </div>
     )
 }

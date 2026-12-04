@@ -3,15 +3,16 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { animations } from '../../animations';
 import SliderCard from '../slidercard/slidercard';
 import { useEffect, useRef, useState } from 'react';
-import { Flip } from 'gsap/Flip'
-
-gsap.registerPlugin(Flip)
 
 import 'swiper/css';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
-export default function Slider() {
+type SliderProps = {
+    readonly navigateWithTransition: (path: string) => void
+}
+
+export default function Slider({ navigateWithTransition }: SliderProps) {
     const [progress, setProgress] = useState(0)
     const containerRef = useRef<HTMLDivElement>(null)
 
@@ -98,6 +99,7 @@ export default function Slider() {
                                 data-flip-id={animation.id}
                             >
                                 <SliderCard
+                                    navigateWithTransition={navigateWithTransition}
                                     name={animation.name}
                                     image={animation.image}
                                 />
@@ -112,13 +114,13 @@ export default function Slider() {
 
                     </div>
                 </div>
-                <div className='absolute top-0 left-1/2 border bg-neutral-200 w-3 h-3 rounded-full -translate-1/2 flex items-center justify-center'>
+                <div className='absolute top-0 left-1/2 border bg-neutral-200 w-2.5 h-2.5 rounded-full -translate-1/2 flex items-center justify-center'>
                     <div className='h-1 w-1 bg-neutral-950'></div>
                 </div>
-                <div className='absolute top-1/2 left-1/2 border bg-neutral-200 w-3 h-3 rounded-full -translate-1/2 flex items-center justify-center second-pin'>
+                <div className='absolute top-1/2 left-1/2 border bg-neutral-200 w-2.5 h-2.5 rounded-full -translate-1/2 flex items-center justify-center second-pin'>
                     <div className='h-1 w-1 bg-neutral-950 second-pin-dot'></div>
                 </div>
-                <div className='absolute bottom-0 left-1/2 border bg-neutral-200 w-3 h-3 rounded-full -translate-x-1/2 translate-y-1/2 flex items-center justify-center third-pin'>
+                <div className='absolute bottom-0 left-1/2 border bg-neutral-200 w-2.5 h-2.5 rounded-full -translate-x-1/2 translate-y-1/2 flex items-center justify-center third-pin'>
                     <div className='h-1 w-1 bg-neutral-950 third-pin-dot'></div>
                 </div>
             </div>

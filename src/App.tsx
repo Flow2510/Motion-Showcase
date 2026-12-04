@@ -1,14 +1,21 @@
-import { Route, Routes } from 'react-router-dom'
+import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import './App.css'
 import { useEffect, useState } from 'react'
 import HomePage from './pages/homepage'
 import DemoPage from './pages/demopage'
 import ScrollToTop from './components/scrolltotop/scrolltotop'
 import Header from './components/header/header'
+import AnimatedTransition from './components/animatedtransition/animatedtransition'
+import Loader from './components/loader/loader'
 
 function App() {
   const [isDesktop, setIsDesktop] = useState(window.innerWidth > 1024)
   const [displayMode, setDisplayMode] = useState<'grid' | 'slider'>("slider")
+  const [isTransitioning, setIsTransitioning] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const handleResize = () => {
@@ -27,21 +34,88 @@ function App() {
       window.removeEventListener("resize", handleResize)
     }
   })
+
+  const navigateWithTransition = (path: string) => {
+    if (isTransitioning || pathname === path) return;
+
+    setIsTransitioning(true);
+
+    setTimeout(() => {
+      navigate(path);
+
+      setTimeout(() => {
+        setIsTransitioning(false);
+      }, 500);
+    }, 450);
+  };
     
   return (
     <>
       <ScrollToTop />
-      <Header />
+      {isLoading && 
+        <Loader 
+          isLoading={isLoading}
+          setIsLoading={setIsLoading}
+        />
+      }
+      {isTransitioning &&
+        <AnimatedTransition
+          setIsTransitioning={setIsTransitioning}
+        />
+      }
+      <Header 
+        navigateWithTransition={navigateWithTransition}
+      />
       <Routes>
-        <Route path='/' element={<HomePage isDesktop={isDesktop} displayMode={displayMode} setDisplayMode={setDisplayMode}/>}/>
+        <Route path='/' element={<HomePage isDesktop={isDesktop} displayMode={displayMode} setDisplayMode={setDisplayMode} navigateWithTransition={navigateWithTransition}/>}/>
         <Route path='/animations/:slug' element={<DemoPage />}/>
       </Routes>
+      <footer
+        className='lg:hidden w-full p-5 bg-neutral-200 flex flex-col gap-5'
+      >
+        <div className='h-px w-full bg-neutral-950'>
+
+        </div>
+        <div className='w-full flex justify-between'>
+          <div>
+            <NavLink to={'https://www.florian-sendra.dev/'}>
+              The Motion Library
+            </NavLink>
+          </div>
+          <div className='flex gap-2.5'>
+            <a href="/">
+              <img 
+                src="/icons/logo.jpg" 
+                className="w-6 h-6 rounded-[3px]" 
+                alt="" 
+                aria-label="Go to my website"
+              />
+            </a>
+            <a href="/">
+              <img 
+                src="/icons/square-github-brands-solid.png" 
+                className="w-6 h-6" 
+                alt="" 
+                aria-label="Go to my Github profil"
+              />
+            </a>
+            <a href="/">
+              <img 
+                src="/icons/square-linkedin-brands-solid.png" 
+                className="w-6 h-6" 
+                alt="" 
+                aria-label="Go to my Linkedin profil"
+              />
+            </a>
+          </div>
+        </div>        
+      </footer>
     </>
   )
 }
 
 export default App
 
-// faire un nouveau design
+// ajouter glooey cursor
+// ajouter transition + loader
 // animer le site
-// faire un svg qui se rempli au progress

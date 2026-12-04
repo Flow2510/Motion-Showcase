@@ -95,7 +95,7 @@ export default function InfiniteSlider() {
 
         slide.style.width = `${width}px`
         slide.style.height = `${width / config.aspect}px`
-        slide.style.zIndex = String(right)
+        slide.style.zIndex = String(right/10)
         slide.style.transform = `translate(${left}px, ${-baselineOffset}px)`
       }
       raf = requestAnimationFrame(render)
@@ -120,7 +120,7 @@ export default function InfiniteSlider() {
       {Array.from({ length: slideCount }).map((_, i) => (
         <div
           key={i}
-          className="absolute left-0 bottom-0 overflow-hidden will-change-transform slide"
+          className="absolute left-0 bottom-0 overflow-hidden will-change-transform slide touch-none select-none"
         >
           <img
             alt=""
