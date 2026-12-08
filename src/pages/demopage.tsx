@@ -22,6 +22,12 @@ export default function DemoPage() {
             className="bg-neutral-200 w-full text-neutral-50"
         >
             <Component />
+            {animation.scrollIcon &&
+                <div className="fixed bottom-5 left-1/2 text-neutral-50 mix-blend-difference">
+                    <span>Scroll</span>
+                    <span></span>
+                </div>
+            }
          </main>
     )
 }

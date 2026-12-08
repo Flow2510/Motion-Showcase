@@ -2,6 +2,7 @@ import { animations } from "../animations";
 import Slider from "../components/slider/slider";
 import Gallery from "../components/gallery/gallery";
 import FluidCursor from "../components/fluidcursor/fluidcursor";
+import { useRef } from "react";
 
 type Props = {
     readonly isDesktop: boolean;
@@ -11,12 +12,13 @@ type Props = {
 }
 
 export default function HomePage({ isDesktop, displayMode, setDisplayMode, navigateWithTransition } : Props) {
+    const sectionRef= useRef<HTMLElement>(null)
 
     return(
         <main
             className='bg-neutral-200 flex flex-col gap-25 lg:flex-row lg:w-full lg:h-dvh lg overflow-hidden'
         >
-            <section className='w-full h-full p-5 flex flex-col gap-5 justify-center lg:w-[40%]'>
+            <section className='w-full h-full p-5 flex flex-col gap-5 justify-center lg:w-[40%]' ref={sectionRef}>
                 <div className='w-full flex flex-col gap-5 pt-20 lg:pt-0'>
                     <p className="uppercase font-semibold">
                         Motion & Interactive
@@ -29,7 +31,7 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                             Playground
                         </span>            
                     </h2>
-                    <p className='max-w-100 tracking-tight leading-5'>
+                    <p className='max-w-100 tracking-tight leading-5 text'>
                         Explore a world of motion, where creativity meets interaction. 
                         Discover fluid animations, playful transitions and unique digital experiences 
                         designed to bring ideas to life.

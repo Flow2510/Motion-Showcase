@@ -1,6 +1,7 @@
 const svgHoverCard = {
     name: "svg-hover-card",
     id: 5,
+    scrollIcon: true,
     title: "SVG Hover Card",
     category: "Hover",
     video: "/videos/svg-hover-cards.mp4",

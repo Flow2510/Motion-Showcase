@@ -33,5 +33,33 @@
     "img": "/images/desert.webp",
     "alt": "Paysage désertique avec des dunes dorées sous un ciel lumineux",
     "color": "#D97706"
+  },
+  {
+    "id": 6,
+    "nom": "Gravity",
+    "img": "/images/gravity.jpg",
+    "alt": "Affiche Gravity",
+    "color": "#F97316"
+  },
+  {
+    "id": 7,
+    "nom": "Typewriter",
+    "img": "/images/typewriter.jpg",
+    "alt": "Machine à écrire en gros plan",
+    "color": "#166534"
+  },
+  {
+    "id": 8,
+    "nom": "Garden",
+    "img": "/images/garden.jpg",
+    "alt": "Affiche Garden",
+    "color": "#06B6D4"
+  },
+  {
+    "id": 9,
+    "nom": "The box",
+    "img": "/images/box.jpg",
+    "alt": "Affiche the box",
+    "color": "#6366F1"
   }
 ]

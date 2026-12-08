@@ -1,3 +1,5 @@
+import Bento from "./bento/bento";
+import bento from "./bento/meta";
 import CardsFlowing from "./cardsflowing/cardsflowing";
 import cardsFlowing from "./cardsflowing/meta";
 import CircularStack from "./circularstack/circularstack";
@@ -22,6 +24,10 @@ import svgHoverCards from "./svghovercards/meta";
 import SvgHoverCards from "./svghovercards/svghovercards";
 
 export const animations = [
+    {
+        ...bento,
+        component: Bento,
+    },
     {
         ...infiniteCarousel,
         component: InfiniteCarousel,

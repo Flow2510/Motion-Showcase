@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { Draggable } from "gsap/Draggable"
 import InertiaPlugin from "gsap/InertiaPlugin"
@@ -12,7 +12,25 @@ export default function RotatingSphere(){
     const containerRef = useRef<HTMLDivElement>(null)
     const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
     const items = [...photos, ...photos, ...photos]
-    const [isDesktop, ] = useState(window.innerWidth > 768)
+    const [isDesktop, setIsDesktop] = useState(window.innerWidth > 768)
+
+    useEffect(() => {
+        const handleResize = () => {
+            if(window.innerWidth > 1024) {
+                setIsDesktop(true)
+            } else {
+                setIsDesktop(false)
+            }
+        }
+    
+        handleResize();
+    
+        window.addEventListener("resize", handleResize);
+    
+        return () => {
+            window.removeEventListener("resize", handleResize)
+        }
+    })
 
     useGSAP(() => {
         const cards = cardsRef.current
@@ -115,7 +133,7 @@ export default function RotatingSphere(){
     }, { scope: containerRef, dependencies: [isDesktop] })
 
     return(
-        <div className="w-full h-dvh relative flex flex-col items-center justify-center bg-neutral-50">
+        <div className="w-full h-dvh relative flex flex-col items-center justify-center bg-neutral-50 overflow-hidden">
             <div ref={dragProxyRef} className="hidden"></div>
             <div
                 ref={containerRef}

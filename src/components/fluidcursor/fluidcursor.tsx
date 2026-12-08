@@ -22,7 +22,7 @@ export interface GooeyCursorProps {
 }
 
 const POOL_SIZE = 350;
-const MAX_STEPS = 50; // formes max créées par événement souris (mouvement rapide)
+const MAX_STEPS = 100; // formes max créées par événement souris (mouvement rapide)
 const FILTER_ID = "gooey-cursor-filter";
 
 const rand = (min: number, max: number): number => gsap.utils.random(min, max);
