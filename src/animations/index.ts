@@ -12,6 +12,8 @@ import InfiniteCarousel from "./infinitcarousel/infinitecarousel";
 import infiniteCarousel from "./infinitcarousel/meta";
 import InfiniteSlider from "./infiniteslider/infiniteslider";
 import infiniteSlider from "./infiniteslider/meta";
+import Marquee from "./marquee/marquee";
+import marquee from "./marquee/meta";
 import puzzleImage from "./puzzleimage/meta";
 import PuzzleImage from "./puzzleimage/puzzleimage";
 import rotatingGallery from "./rotatinggallery/meta";
@@ -70,5 +72,9 @@ export const animations = [
     {
         ...rotatingGallery,
         component: RotatingGallery,
+    },
+    {
+        ...marquee,
+        component: Marquee,
     }
 ]

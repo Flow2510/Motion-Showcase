@@ -119,3 +119,4 @@ function App() {
 export default App
 
 // animer le site
+// refaire le slider pour pouvoir scroll sur toute la page

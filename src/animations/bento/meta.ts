@@ -9,4 +9,5 @@ const bento = {
     sourcePath: "bento",
     alt: "Screenshot of the animation",
 }
+
 export default bento;
