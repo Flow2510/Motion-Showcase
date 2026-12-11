@@ -1,4 +1,4 @@
-import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import './App.css'
 import { useEffect, useState } from 'react'
 import HomePage from './pages/homepage'
@@ -53,7 +53,7 @@ function App() {
     <>
       <ScrollToTop />
       {isLoading && 
-        <Loader 
+        <Loader
           isLoading={isLoading}
           setIsLoading={setIsLoading}
         />
@@ -79,9 +79,9 @@ function App() {
           </div>
           <div className='w-full flex justify-between'>
             <div>
-              <NavLink to={'https://www.florian-sendra.dev/'}>
+              <h2 className='font-bold'>
                 The Motion Library
-              </NavLink>
+              </h2>
             </div>
             <div className='flex gap-2.5'>
               <a href="/">
@@ -119,4 +119,3 @@ function App() {
 export default App
 
 // animer le site
-// refaire le slider pour pouvoir scroll sur toute la page

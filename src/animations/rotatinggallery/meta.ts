@@ -2,6 +2,7 @@ const rotatingGallery = {
     name: "rotating-gallery",
     id: 12,
     scrollIcon: true,
+    drag: true,
     title: "Rotating Gallery",
     category: "Scroll",
     video: "/videos/rotating-gallery.mp4",

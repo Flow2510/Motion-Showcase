@@ -66,7 +66,11 @@ export default function CardsFlowing(){
             <div className="sticky top-0 h-dvh w-full overflow-hidden perspective-midrange">
                 <div className="absolute top-0 left-0 h-dvh w-full flex items-center gap-5 transform-3d" ref={containerRef}>
                     {items.map((item, index) => (
-                        <div className='h-75 w-55 shrink-0 image-flowing-card rounded-2xl transform-3d flex flex-col overflow-hidden relative items-center justify-center' key={item.id + index}>
+                        <div 
+                            className='h-75 w-55 shrink-0 image-flowing-card rounded-2xl transform-3d p-2.5 flex flex-col overflow-hidden relative items-center justify-center' 
+                            key={item.id + index}
+                            style={{ background: item.color }}
+                        >
                             <div className='w-full h-full'>
                                 <img src={item.img} className='w-full h-full object-cover rounded-2xl' alt="" />
                             </div>

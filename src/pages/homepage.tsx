@@ -1,8 +1,8 @@
 import { animations } from "../animations";
-import Slider from "../components/slider/slider";
 import Gallery from "../components/gallery/gallery";
 import FluidCursor from "../components/fluidcursor/fluidcursor";
 import { useRef } from "react";
+import VerticalLoop from "../components/verticalloop/verticalloop";
 
 type Props = {
     readonly isDesktop: boolean;
@@ -57,9 +57,7 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                                 navigateWithTransition={navigateWithTransition}
                             />
                         :
-                            <Slider 
-                                navigateWithTransition={navigateWithTransition}
-                            />
+                            <VerticalLoop />
                         }
                         <div className="absolute bottom-5 right-5 flex gap-5">
                             <button 

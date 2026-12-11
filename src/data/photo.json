@@ -1,65 +1,65 @@
 [
   {
     "id": 1,
-    "nom": "Mountain",
-    "img": "/images/sunset.webp",
-    "alt": "Montagnes éclairées par la lumière dorée du coucher du soleil",
-    "color": "#F97316"
+    "nom": "Ink",
+    "img": "/images/ink.jpg",
+    "alt": "Affiche éditoriale",
+    "color": "#E75A2C"
   },
   {
     "id": 2,
-    "nom": "Forest",
-    "img": "/images/forest.webp",
-    "alt": "Forêt verdoyante avec une lumière douce traversant les arbres",
-    "color": "#166534"
+    "nom": "Retro",
+    "img": "/images/retro.jpg",
+    "alt": "Affiche éditoriale",
+    "color": "#DC2371"
   },
   {
     "id": 3,
-    "nom": "Ocean",
-    "img": "/images/beach.webp",
-    "alt": "Océan turquoise avec des vagues sur une plage tropicale",
-    "color": "#06B6D4"
+    "nom": "Geometry",
+    "img": "/images/geometry.jpg",
+    "alt": "Affiche éditoriale",
+    "color": "#99B719"
   },
   {
     "id": 4,
-    "nom": "Urban",
-    "img": "/images/town.webp",
-    "alt": "Grande ville illuminée pendant la nuit",
-    "color": "#6366F1"
+    "nom": "Movie",
+    "img": "/images/movie.png",
+    "alt": "Affiche éditoriale",
+    "color": "#151515"
   },
   {
     "id": 5,
-    "nom": "Desert",
-    "img": "/images/desert.webp",
-    "alt": "Paysage désertique avec des dunes dorées sous un ciel lumineux",
-    "color": "#D97706"
+    "nom": "Poster",
+    "img": "/images/object.jpg",
+    "alt": "Affiche éditoriale",
+    "color": "#AC5D7C"
   },
   {
     "id": 6,
     "nom": "Gravity",
     "img": "/images/gravity.jpg",
     "alt": "Affiche Gravity",
-    "color": "#F97316"
+    "color": "#DFCDFF"
   },
   {
     "id": 7,
     "nom": "Typewriter",
     "img": "/images/typewriter.jpg",
     "alt": "Machine à écrire en gros plan",
-    "color": "#166534"
+    "color": "#00CAEB"
   },
   {
     "id": 8,
-    "nom": "Garden",
-    "img": "/images/garden.jpg",
-    "alt": "Affiche Garden",
-    "color": "#06B6D4"
+    "nom": "House",
+    "img": "/images/house.jpg",
+    "alt": "Affiche house",
+    "color": "#024AC2"
   },
   {
     "id": 9,
     "nom": "The box",
     "img": "/images/box.jpg",
     "alt": "Affiche the box",
-    "color": "#6366F1"
+    "color": "#FF2093"
   }
 ]

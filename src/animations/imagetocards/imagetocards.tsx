@@ -23,6 +23,7 @@ export default function ImageToCards(){
                 scrollTrigger: {
                     trigger: section,
                     start: "top top",
+                    end: "+=3000",
                     scrub:true,
                     pin: true
                 }
@@ -30,36 +31,36 @@ export default function ImageToCards(){
 
             tl.to(leftImg, {
                 xPercent: -5,
-                duration: 1
+                duration: 2
             }, 0)
 
             tl.to(rightImg, {
                 xPercent: 5, 
-                duration: 1
+                duration: 2
             }, 0)
 
             tl.to(".recto", {
                 borderRadius: "1rem",
-                duration: 0.5
+                duration: 1
             }, 0)
 
             const time = tl.duration()
 
             tl.to([leftImg, rightImg, centerImg], {
                 rotateY: 180,
-                duration: 1
+                duration: 2
             }, time)
 
             tl.to(leftImg, {
                 rotateZ: -10,
                 yPercent: 5,
-                duration: 1
+                duration: 2
             }, time)
 
             tl.to(rightImg, {
                 rotateZ: 10,
                 yPercent: 5,
-                duration: 1
+                duration: 2
             }, time)
 
         }, { scope: sectionRef})

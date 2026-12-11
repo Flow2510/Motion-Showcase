@@ -51,7 +51,7 @@ export default function ImageScrollFlow(){
 
     return(
         <section className="w-full h-[600dvh]" ref={containerRef}>
-            <div className="sticky top-0 w-full h-dvh flex items-center justify-center overflow-hidden">
+            <div className="sticky top-0 w-full h-dvh flex items-center justify-center overflow-hidden -translate-y-1/8">
                 {items.map((item, index) => (
                     <div className="image absolute w-25 h-20 md:w-50 md:h-50 right-0" key={item.nom + index}>
                         <img src={item.img} alt="" className="w-full" style={{ background: item.color}}/>

@@ -1,7 +1,8 @@
 const rotatingSlider = {
     name: "rotating-slider",
     id: 7,
-    scrollIcon: true,
+    scrollIcon: false,
+    drag: false,
     title: "Rotating Slider",
     category: "Drag",
     video: "/videos/rotating-slider.mp4",

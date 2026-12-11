@@ -2,6 +2,7 @@ const circularStack = {
     name: "circular-stack",
     id: 8,
     scrollIcon: true,
+    drag: false,
     title: "Circular Stack",
     category: "Scroll",
     video: "/videos/circular-stack.mp4",

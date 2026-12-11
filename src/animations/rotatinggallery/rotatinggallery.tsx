@@ -140,7 +140,7 @@ export default function RotatingGallery() {
                         key={`${item.id}` + `${index}`}
                         className='absolute top-1/2 left-1/2 -translate-1/2 duration-750'
                         style={{
-                            width: radius,
+                            width: radius * 0.8,
                             scale: index === activeCard? 1 : 0
                         }}
                     >
