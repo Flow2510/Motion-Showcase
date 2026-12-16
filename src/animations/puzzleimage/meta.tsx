@@ -6,9 +6,9 @@ const puzzleImage = {
     title: "Puzzle Image",
     category: "Scroll",
     video: "/videos/puzzle-image.mp4",
-    color: "#ffbe0b",
-    image: "/images/puzzle-image.png",
-    sourcePath: "puzzleimage",    
+    image: "/images/puzzle-image.webp",
+    sourcePath: "puzzleimage",
+    alt: "Screenshot of the animation",
 }
 
 export default puzzleImage;

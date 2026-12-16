@@ -6,7 +6,9 @@ const rotatingSphere = {
     title: "Rotating Sphere",
     category: "Drag",
     video: "/videos/rotating-sphere.mp4",
-    image: "/images/rotating-sphere.png",
+    image: "/images/rotating-sphere.webp",
+    sourcePath: 'rotatingsphere',
+    alt: "Screenshot of the animation",
 }
 
 export default rotatingSphere;

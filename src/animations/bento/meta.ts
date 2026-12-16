@@ -6,7 +6,7 @@ const bento = {
     title: "Bento",
     category: "Grid",
     video: "/videos/bento.mp4",
-    image: "/images/bento.png",
+    image: "/images/bento.webp",
     sourcePath: "bento",
     alt: "Screenshot of the animation",
 }

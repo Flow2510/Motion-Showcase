@@ -6,8 +6,9 @@ const rotatingSlider = {
     title: "Rotating Slider",
     category: "Drag",
     video: "/videos/rotating-slider.mp4",
-    image: "/images/rotating-slider.png",
+    image: "/images/rotating-slider.webp",
     sourcePath: "rotatingslider",
     alt: "Screenshot of the animation",
 }
+
 export default rotatingSlider;

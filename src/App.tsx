@@ -66,6 +66,7 @@ function App() {
       }
       <Header 
         navigateWithTransition={navigateWithTransition}
+        pathname={pathname}
       />
       <Routes>
         <Route path='/' element={<HomePage isDesktop={isDesktop} displayMode={displayMode} setDisplayMode={setDisplayMode} navigateWithTransition={navigateWithTransition}/>}/>

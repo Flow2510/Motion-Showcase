@@ -3,6 +3,8 @@ import Gallery from "../components/gallery/gallery";
 import FluidCursor from "../components/fluidcursor/fluidcursor";
 import { useRef } from "react";
 import VerticalLoop from "../components/verticalloop/verticalloop";
+import { useGSAP } from "@gsap/react";
+import MobileCard from "../components/mobilecard/mobilecard";
 
 type Props = {
     readonly isDesktop: boolean;
@@ -13,6 +15,13 @@ type Props = {
 
 export default function HomePage({ isDesktop, displayMode, setDisplayMode, navigateWithTransition } : Props) {
     const sectionRef= useRef<HTMLElement>(null)
+    const mobileContainerRef = useRef<HTMLDivElement>(null)
+
+    useGSAP(() => {
+        if (isDesktop || !mobileContainerRef.current) return
+
+
+    })
 
     return(
         <main
@@ -46,14 +55,19 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                     </p>
                 </div>
                 <div className="absolute bottom-5 left-5 hidden gap-5 lg:flex z-10">
-                    <a href="https://www.florian-sendra.dev/" target="_blank">
-                        <img src="/icons/logo.jpg" className="w-6 h-6 rounded-[3px]" alt="" aria-label="Go to my website"/>
+                    <a href="https://www.florian-sendra.dev/" target="_blank" className="w-8 h-8 shrink-0 bg-neutral-800 rounded-[3px] flex items-center justify-center">
+                        <img 
+                            src="/icons/logo-fs.png" 
+                            className="w-6.5 h-6.5 rounded-[3px] brightness-15 invert-100 grayscale-100" 
+                            alt="" 
+                            aria-label="Go to my website"
+                        />
                     </a>
                     <a href="https://github.com/Flow2510" target="_blank">
-                        <img src="/icons/square-github-brands-solid.png" className="w-6 h-6" alt="" aria-label="Go to my Github profil"/>
+                        <img src="/icons/square-github-brands-solid.png" className="w-8 h-8" alt="" aria-label="Go to my Github profil"/>
                     </a>
                     <a href="https://www.linkedin.com/in/florian-sendra-3270961a1/" target="_blank">
-                        <img src="/icons/square-linkedin-brands-solid.png" className="w-6 h-6" alt="" aria-label="Go to my Linkedin profil"/>
+                        <img src="/icons/square-linkedin-brands-solid.png" className="w-8 h-8" alt="" aria-label="Go to my Linkedin profil"/>
                     </a>
                 </div>
             </section>
@@ -110,26 +124,20 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                         </div>
                     </div>
                 :
-                    <div className='grid gap-5 md:grid-cols-2 lg:grid-cols-1 lg:hidden p-5 pt-0'>
+                    <div className='grid gap-5 md:grid-cols-2 lg:grid-cols-1 lg:hidden p-5 pt-0' ref={mobileContainerRef}>
                         {animations.map((animation, index) => (                        
-                            <button
-                                onClick={() => navigateWithTransition(`/animations/${animation.name}`)}
-                                key={animation.id + `${index}`} className='w-full slider-item flex flex-col items-start cursor-pointer'
-                            >
-                                <div className='w-full aspect-1.5/1'>
-                                    <img src={animation.image} className='w-full h-full object-cover' alt="" />
-                                </div>
-                                <div className='lg:hidden'>
-                                    <h3 className='py-2.5 md:py-5 font-semibold'>
-                                        {animation.title}
-                                    </h3>
-                                </div>
-                            </button>
+                            <MobileCard 
+                                key={animation.id + `${index}`} 
+                                animation={animation}
+                                navigateWithTransition={navigateWithTransition}
+                            />
                         ))}
                     </div>
                 }
             </section>
-            <FluidCursor />
+            {isDesktop &&
+                <FluidCursor />
+            }
         </main>
     )
 }

@@ -6,8 +6,9 @@ const infiniteCarousel = {
     title: "Infinite Carousel",
     category: "Scroll",
     video: "/videos/infinite-carousel.mp4",
-    image: "/images/infinite-carousel.png",
+    image: "/images/infinite-carousel.webp",
     alt: "Screenshot of the animation",
     sourcePath: "infinitecarousel",    
 }
+
 export default infiniteCarousel;

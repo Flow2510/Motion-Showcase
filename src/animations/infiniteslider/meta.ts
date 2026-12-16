@@ -6,8 +6,9 @@ const infiniteSlider = {
     title: "Infinite Slider",
     category: "Scroll",
     video: "/videos/infinite-slider.mp4",
-    image: "/images/infinite-slider.png",
+    image: "/images/infinite-slider.webp",
     alt: "Screenshot of the animation",
     sourcePath: "infiniteslider",
 }
+
 export default infiniteSlider;

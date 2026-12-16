@@ -6,8 +6,9 @@ const svgHoverCard = {
     title: "SVG Hover Card",
     category: "Hover",
     video: "/videos/svg-hover-cards.mp4",
-    image: "/images/svg-hover-cards.png",
+    image: "/images/svg-hover-cards.webp",
     sourcePath: "svghovercard",
     alt: "Screenshot of the animation",
 }
+
 export default svgHoverCard;

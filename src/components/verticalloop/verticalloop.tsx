@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import { animations } from "../../animations";
@@ -41,6 +40,7 @@ export default function VerticalLoop() {
     let targetScroll = 0;
     let currentScroll = 0;
     let animationFrame = 0;
+    let currentSkew = 0;
 
     // Variables du drag
     let isDragging = false;
@@ -53,7 +53,7 @@ export default function VerticalLoop() {
       cards.forEach((card, i) => {
         card.style.transform = `translateY(${
           positions[i] - initialPositions[i]
-        }px)`;
+        }px) skewY(${currentSkew}deg)`;
       });
     };
 
@@ -61,7 +61,7 @@ export default function VerticalLoop() {
     const INACTIVE_COLOR = "#17171750";
 
     const DOTS = [
-      { selector: ".second-dot", threshold: 0.45 },
+      { selector: ".second-dot", threshold: 0.47 },
       { selector: ".third-dot", threshold: 0.95 },
     ];
 
@@ -128,10 +128,21 @@ export default function VerticalLoop() {
       if (delta > 0) recycleDown();
       else if (delta < 0) recycleUp();
 
+      // skew selon la vitesse, limité entre -8 et 8 degrés
+      const targetSkew = gsap.utils.clamp(-8, 8, delta * 0.3);
+      // lissage pour éviter les à-coups
+      currentSkew += (targetSkew - currentSkew) * 0.1;
+
+      const isStillMoving =
+        Math.abs(targetScroll - currentScroll) > 0.1 ||
+        Math.abs(currentSkew) > 0.01;
+
+      if (!isStillMoving) currentSkew = 0;
+
       updateProgress();
       render();
 
-      if (Math.abs(targetScroll - currentScroll) > 0.1) {
+      if (isStillMoving) {
         animationFrame = requestAnimationFrame(animate);
       } else {
         currentScroll = targetScroll;
@@ -276,7 +287,7 @@ export default function VerticalLoop() {
           </div>
         </div>
       </div>
-      <div className="fixed top-1/2 right-10 h-50 bg-neutral-950/50 w-px -translate-y-1/2">
+      <div className="fixed top-1/2 right-10 h-50 bg-neutral-950/50 w-0.5 -translate-y-1/2">
           <div 
             className="h-full w-full bg-neutral-950 origin-top"
             ref={progressRef}

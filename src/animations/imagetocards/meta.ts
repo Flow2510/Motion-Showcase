@@ -6,8 +6,9 @@ const imageToCards = {
     title: "Image To Cards",
     category: "Scroll",
     video: "/videos/image-to-cards.mp4",
-    image: "/images/image-to-cards.png",
+    image: "/images/image-to-cards.webp",
     alt: "Screenshot of the animation",
     sourcePath: "imagetocards",
 }
+
 export default imageToCards;

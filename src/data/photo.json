@@ -2,63 +2,63 @@
   {
     "id": 1,
     "nom": "Ink",
-    "img": "/images/ink.jpg",
+    "img": "/images/ink.webp",
     "alt": "Affiche éditoriale",
     "color": "#E75A2C"
   },
   {
     "id": 2,
     "nom": "Retro",
-    "img": "/images/retro.jpg",
+    "img": "/images/retro.webp",
     "alt": "Affiche éditoriale",
     "color": "#DC2371"
   },
   {
     "id": 3,
     "nom": "Geometry",
-    "img": "/images/geometry.jpg",
+    "img": "/images/geometry.webp",
     "alt": "Affiche éditoriale",
     "color": "#99B719"
   },
   {
     "id": 4,
     "nom": "Movie",
-    "img": "/images/movie.png",
+    "img": "/images/movie.webp",
     "alt": "Affiche éditoriale",
-    "color": "#151515"
+    "color": "#F9322D"
   },
   {
     "id": 5,
     "nom": "Poster",
-    "img": "/images/object.jpg",
+    "img": "/images/object.webp",
     "alt": "Affiche éditoriale",
     "color": "#AC5D7C"
   },
   {
     "id": 6,
     "nom": "Gravity",
-    "img": "/images/gravity.jpg",
+    "img": "/images/gravity.webp",
     "alt": "Affiche Gravity",
     "color": "#DFCDFF"
   },
   {
     "id": 7,
     "nom": "Typewriter",
-    "img": "/images/typewriter.jpg",
+    "img": "/images/typewriter.webp",
     "alt": "Machine à écrire en gros plan",
     "color": "#00CAEB"
   },
   {
     "id": 8,
     "nom": "House",
-    "img": "/images/house.jpg",
+    "img": "/images/house.webp",
     "alt": "Affiche house",
     "color": "#024AC2"
   },
   {
     "id": 9,
     "nom": "The box",
-    "img": "/images/box.jpg",
+    "img": "/images/box.webp",
     "alt": "Affiche the box",
     "color": "#FF2093"
   }

@@ -6,8 +6,9 @@ const cardsFlowing = {
     title: "Cards Flowing",
     category: "Scroll",
     video: "/videos/cards-flowing.mp4",
-    image: "/images/cards-flowing.png",
+    image: "/images/cards-flowing.webp",
     sourcePath: "cardsflowing",
+    alt: "Screenshot of the animation",
 }
 
 export default cardsFlowing;
