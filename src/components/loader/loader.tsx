@@ -20,23 +20,15 @@ export default function Loader({ isLoading, setIsLoading } : LoaderProps){
             onComplete: () => setIsLoading(false)
         })
 
-        const counter = { value: 0 };        
+        const counter = { value: 0 };
+        const [element] = gsap.utils.toArray<HTMLSpanElement>(".counter");
 
         tl.to(counter, {
             value: 100,
             duration: 2.5,
             ease: "power4.inOut",
-            scrollTrigger: {
-                trigger: "#counter",
-                start: "top 80%",
-                once: true
-            },
             onUpdate: () => {
-                const element = document.querySelector(".counter");
-
-                if (!element) return 
-
-                element.textContent = String(Math.round(counter.value));  
+                element.textContent = String(Math.round(counter.value));
             }
         });
 

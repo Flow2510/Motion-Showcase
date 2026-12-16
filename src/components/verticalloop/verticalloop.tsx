@@ -2,10 +2,12 @@
 import { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import { animations } from "../../animations";
+import gsap from "gsap";
 
 export default function VerticalLoop() {
   const containerRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const page = pageRef.current;
@@ -32,6 +34,8 @@ export default function VerticalLoop() {
       (card) => card.getBoundingClientRect().height
     );
 
+    const totalHeight = heights.reduce((a, b) => a + b, 0) + gap * heights.length;
+
     const positions = [...initialPositions];
 
     let targetScroll = 0;
@@ -53,62 +57,78 @@ export default function VerticalLoop() {
       });
     };
 
+    const ACTIVE_COLOR = "#171717";
+    const INACTIVE_COLOR = "#17171750";
+
+    const DOTS = [
+      { selector: ".second-dot", threshold: 0.45 },
+      { selector: ".third-dot", threshold: 0.95 },
+    ];
+
+    const dotStates = DOTS.map(() => false);
+
+    const getMinIndex = () => positions.indexOf(Math.min(...positions));
+    const getMaxIndex = () => positions.indexOf(Math.max(...positions));
+    const getLastBottom = () =>
+      Math.max(...positions.map((position, i) => position + heights[i]));
+
+    // Recyclage vers le bas
+    const recycleDown = () => {
+      let first = getMinIndex();
+
+      while (positions[first] + heights[first] <= 0) {
+        positions[first] = getLastBottom() + gap;
+        first = getMinIndex();
+      }
+    };
+
+    // Recyclage vers le haut
+    const recycleUp = () => {
+      let last = getMaxIndex();
+
+      while (positions[last] >= containerHeight) {
+        positions[last] = Math.min(...positions) - gap - heights[last];
+        last = getMaxIndex();
+      }
+    };
+
+    const updateDots = (progress: number) => {
+      DOTS.forEach(({ selector, threshold }, i) => {
+        const active = progress > threshold;
+
+        if (active === dotStates[i]) return;
+        dotStates[i] = active;
+
+        const color = active ? ACTIVE_COLOR : INACTIVE_COLOR;
+        gsap.to(selector, { borderColor: color });
+        gsap.to(`${selector} .dot`, { background: color });
+      });
+    };
+
+    const updateProgress = () => {
+      if (!progressRef.current) return;
+
+      const loopProgress =
+        (((currentScroll % totalHeight) + totalHeight) % totalHeight) /
+        totalHeight;
+
+      progressRef.current.style.transform = `scaleY(${loopProgress})`;
+      updateDots(loopProgress);
+    };
+
     const animate = () => {
       const remaining = targetScroll - currentScroll;
-
-      let delta = remaining * 0.05;
-
-      if (Math.abs(remaining) < 0.1) {
-        delta = remaining;
-      }
+      const delta = Math.abs(remaining) < 0.1 ? remaining : remaining * 0.05;
 
       currentScroll += delta;
-
       positions.forEach((_, i) => {
         positions[i] -= delta;
       });
 
-      // Recyclage vers le bas
-      if (delta > 0) {
-        while (true) {
-          const firstIndex = positions.indexOf(
-            Math.min(...positions)
-          );
+      if (delta > 0) recycleDown();
+      else if (delta < 0) recycleUp();
 
-          if (
-            positions[firstIndex] + heights[firstIndex] > 0
-          ) {
-            break;
-          }
-
-          const lastBottom = Math.max(
-            ...positions.map(
-              (position, i) => position + heights[i]
-            )
-          );
-
-          positions[firstIndex] = lastBottom + gap;
-        }
-      }
-
-      // Recyclage vers le haut
-      if (delta < 0) {
-        while (true) {
-          const lastIndex = positions.indexOf(
-            Math.max(...positions)
-          );
-
-          if (positions[lastIndex] < containerHeight) {
-            break;
-          }
-
-          const firstTop = Math.min(...positions);
-
-          positions[lastIndex] =
-            firstTop - gap - heights[lastIndex];
-        }
-      }
-
+      updateProgress();
       render();
 
       if (Math.abs(targetScroll - currentScroll) > 0.1) {
@@ -255,6 +275,30 @@ export default function VerticalLoop() {
             ))}
           </div>
         </div>
+      </div>
+      <div className="fixed top-1/2 right-10 h-50 bg-neutral-950/50 w-px -translate-y-1/2">
+          <div 
+            className="h-full w-full bg-neutral-950 origin-top"
+            ref={progressRef}
+            style={{ transform: 'scaleY(0)' }}
+          >
+
+          </div>
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 border border-neutral-950 h-2 w-2 bg-neutral-50 rounded-full flex items-center justify-center">
+            <div className="rounded-full h-1 w-1 bg-neutral-950">
+
+            </div>
+          </div>
+          <div className="second-dot absolute top-1/2 left-1/2 -translate-1/2 border border-neutral-950/50 h-2 w-2 bg-neutral-50 rounded-full flex items-center justify-center">
+            <div className="rounded-full h-1 w-1 bg-neutral-950/50 dot">
+
+            </div>
+          </div>
+          <div className="third-dot absolute bottom-0 left-1/2 -translate-x-1/2 border border-neutral-950/50 h-2 w-2 bg-neutral-50 rounded-full flex items-center justify-center">
+            <div className="rounded-full h-1 w-1 bg-neutral-950/50 dot">
+
+            </div>
+          </div>
       </div>
     </div>
   );

@@ -12,14 +12,6 @@ export default function Header({ navigateWithTransition } : HeaderProps) {
             >
                 <img src="/icons/logo.jpg" alt="" className="w-10 h-10"/>
             </button>
-            <div className="flex gap-3 text-sm">
-                <button
-                    className="cursor-pointer"
-                    type="button"
-                >
-                    Menu
-                </button>
-            </div>
       </header>
     )
 }

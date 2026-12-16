@@ -24,11 +24,19 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                         Motion & Interactive
                     </p>
                     <h2 className='flex flex-col text-4xl md:text-6xl lg:text-7xl xl:text-[85px] font-black uppercase leading-n font-[inter]'>
-                        <span>
-                            Creative
+                        <span className="hero-title flex flex-nowrap">
+                            {"Creative".split('').map((letter, index) => (
+                                <span key={letter + index} className="letter inline-block">
+                                    {letter}
+                                </span>
+                            ))}
                         </span>
-                        <span>
-                            Playground
+                        <span className="hero-title flex flex-nowrap">
+                            {"Playground".split('').map((letter, index) => (
+                                <span key={letter + index} className="letter inline-block">
+                                    {letter}
+                                </span>
+                            ))}                            
                         </span>            
                     </h2>
                     <p className='max-w-100 tracking-tight leading-5 text'>
@@ -38,13 +46,13 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                     </p>
                 </div>
                 <div className="absolute bottom-5 left-5 hidden gap-5 lg:flex z-10">
-                    <a href="/">
+                    <a href="https://www.florian-sendra.dev/" target="_blank">
                         <img src="/icons/logo.jpg" className="w-6 h-6 rounded-[3px]" alt="" aria-label="Go to my website"/>
                     </a>
-                    <a href="/">
+                    <a href="https://github.com/Flow2510" target="_blank">
                         <img src="/icons/square-github-brands-solid.png" className="w-6 h-6" alt="" aria-label="Go to my Github profil"/>
                     </a>
-                    <a href="/">
+                    <a href="https://www.linkedin.com/in/florian-sendra-3270961a1/" target="_blank">
                         <img src="/icons/square-linkedin-brands-solid.png" className="w-6 h-6" alt="" aria-label="Go to my Linkedin profil"/>
                     </a>
                 </div>
