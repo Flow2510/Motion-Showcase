@@ -47,7 +47,7 @@ export default function Footer() {
             <div>
                 <img 
                     src="/icons/logo.jpg" 
-                    className="w-12 h-12 rounded-[3px] animated-item" 
+                    className="w-12 h-12 rounded-[3px] animated-item object-contain" 
                     alt="" 
                     aria-label="Go to my website"
                 />
@@ -67,7 +67,7 @@ export default function Footer() {
                             <a href="https://www.florian-sendra.dev/" target="_blank" className="w-8 h-8 shrink-0 bg-neutral-800 rounded-[3px] flex items-center justify-center animated-item">
                                 <img 
                                     src="/icons/logo-fs.png" 
-                                    className="w-6.5 h-6.5 rounded-[3px] brightness-15 invert-100 grayscale-100" 
+                                    className="w-6.5 h-6.5 rounded-[3px] brightness-15 invert-100 grayscale-100 object-contain" 
                                     alt="" 
                                     aria-label="Go to my website"
                                 />

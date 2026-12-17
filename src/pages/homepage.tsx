@@ -55,19 +55,21 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                     </p>
                 </div>
                 <div className="absolute bottom-5 left-5 hidden gap-5 lg:flex z-10">
-                    <a href="https://www.florian-sendra.dev/" target="_blank" className="w-8 h-8 shrink-0 bg-neutral-800 rounded-[3px] flex items-center justify-center">
-                        <img 
-                            src="/icons/logo-fs.png" 
-                            className="w-6.5 h-6.5 rounded-[3px] brightness-15 invert-100 grayscale-100" 
-                            alt="" 
-                            aria-label="Go to my website"
-                        />
+                    <a href="https://www.florian-sendra.dev/" target="_blank" className="group">
+                        <div className="w-8 h-8 shrink-0 bg-neutral-800 rounded-[3px] flex items-center justify-center group-hover:rotate-y-180 duration-300">
+                            <img 
+                                src="/icons/logo-fs.png" 
+                                className="w-6.5 h-6.5 rounded-[3px] brightness-15 invert-100 grayscale-100 object-contain" 
+                                alt="Logo FS"
+                                aria-label="Go to my website"
+                            />
+                        </div>
                     </a>
-                    <a href="https://github.com/Flow2510" target="_blank">
-                        <img src="/icons/square-github-brands-solid.png" className="w-8 h-8" alt="" aria-label="Go to my Github profil"/>
+                    <a href="https://github.com/Flow2510" target="_blank" className="group">
+                        <img src="/icons/square-github-brands-solid.png" className="w-8 h-8 group-hover:rotate-y-180 duration-300" alt="Logo Github" aria-label="Go to my Github profil"/>
                     </a>
-                    <a href="https://www.linkedin.com/in/florian-sendra-3270961a1/" target="_blank">
-                        <img src="/icons/square-linkedin-brands-solid.png" className="w-8 h-8" alt="" aria-label="Go to my Linkedin profil"/>
+                    <a href="https://www.linkedin.com/in/florian-sendra-3270961a1/" className="group" target="_blank">
+                        <img src="/icons/square-linkedin-brands-solid.png" className="w-8 h-8 group-hover:rotate-y-180 duration-300" alt="Logo Linkedin" aria-label="Go to my Linkedin profil"/>
                     </a>
                 </div>
             </section>

@@ -12,7 +12,7 @@ export default function Header({ navigateWithTransition, pathname } : HeaderProp
                 className="cursor-pointer"
                 onClick={() => navigateWithTransition('/')}
             >
-                <img src="/icons/logo.jpg" alt="" className="w-10 h-10"/>
+                <img src="/icons/logo.jpg" alt="" className="w-10 h-10 object-contain"/>
             </button>
             {pathname !== "/" &&
                 <button
