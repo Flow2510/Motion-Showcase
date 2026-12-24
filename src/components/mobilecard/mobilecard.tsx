@@ -27,7 +27,7 @@ export default function MobileCard({ animation, navigateWithTransition} : Mobile
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: buttonRef.current,
-                start: "top 80%",
+                start: "top 90%",
                 once: true,
             }
         })
@@ -48,10 +48,10 @@ export default function MobileCard({ animation, navigateWithTransition} : Mobile
     return(
         <button
             ref={buttonRef}
-            onClick={() => navigateWithTransition(`/animations/${animation.name}`)}            
+            onClick={() => navigateWithTransition(`/animations/${animation.name}`)}
             className='w-full slider-item flex flex-col items-start cursor-pointer mobile-card'
         >
-            <div className='w-full aspect-1.5/1'>
+            <div className='w-full aspect-1.5/1 shadow-lg'>
                 <img src={animation.image} className='w-full h-full object-cover' alt="" />
             </div>
             <div className='lg:hidden'>

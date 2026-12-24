@@ -2,6 +2,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useRef } from 'react'
+import items from '../../data/photo.json'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -10,18 +11,7 @@ export default function CircularStack(){
     const cardsRef = useRef<(HTMLDivElement | null)[]>([])
 
     useGSAP(() => {
-    const cards = cardsRef.current
-
-    if (!cards) return
-
-    const positions = [
-        {x: -900, y: 0},
-        {x: 900, y: 0},
-        {x: 0, y: -700},
-        {x: 0, y: 700},
-        {x: -700, y: -500},
-        {x: 700, y: 500},
-    ]
+        const cards = cardsRef.current.filter((c): c is HTMLDivElement => c !== null)
 
     const tl = gsap.timeline({
         scrollTrigger: {
@@ -29,61 +19,41 @@ export default function CircularStack(){
             start: "top top",
             end: "80% bottom",
             scrub: true,
-        }
+        },
     })
 
+    // distance entre le centre et un coin de l'écran, plus une marge
+    const startRadius = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 200
+
     cards.forEach((card, index) => {
-        const pos = positions[index % positions.length]
+        // répartition régulière sur le cercle
+        const startAngle = (index / cards.length) * Math.PI * 2
+        const randomRotation = gsap.utils.random(-10, 10)
 
-        const startRadius = Math.sqrt(pos.x * pos.x + pos.y * pos.y)
-        const startAngle = Math.atan2(pos.y, pos.x)
+        const update = (p: number) => {
+            const radius = startRadius * (1 - p)
+            const angle = startAngle + p * Math.PI * 2 // un tour complet en spirale
 
-        const randomRotation = (Math.random() - 0.5) * 20
+            gsap.set(card, {
+                x: Math.cos(angle) * radius,
+                y: Math.sin(angle) * radius,
+                rotation: randomRotation * (1 - p),
+                opacity: Math.min(p * 3, 1),
+                zIndex: index, // l'ordre d'empilement reste stable
+            })
+        }
 
-        gsap.set(card, {
-            x: pos.x,
-            y: pos.y,
-            rotation: randomRotation,
-            zIndex: index,
-        })
+        update(0) // état initial, avant le premier scroll
 
-        // proxy object : une valeur "p" qu'on anime de 0 à 1,
-        // et onUpdate ne fait QUE lire cette valeur interpolée par GSAP 
         const proxy = { p: 0 }
-
-        tl.to(proxy, {
-            p: 1,
-            ease: "none",
-            duration: 1,
-            onUpdate: () => {
-                const p = proxy.p
-
-                const radius = startRadius * (1 - p)
-                const angle = startAngle + p * Math.PI * 2
-
-                const x = Math.cos(angle) * radius
-                const y = Math.sin(angle) * radius
-                const opacityProgress = Math.min(p * 3, 1)
-
-                gsap.set(card, {
-                    x,
-                    y,
-                    rotation: randomRotation * (1 - p),
-                    opacity: opacityProgress,
-                    zIndex: Math.floor(index + p * 100)
-                })
-            }}, 0)
+            tl.to(proxy, {
+                p: 1,
+                ease: "none",
+                duration: 1,
+                onUpdate: () => update(proxy.p),
+            }, 0)
         })
     }, { scope: sectionRef })
-
-    const items = [
-        "/images/beach.webp",
-        "/images/desert.webp",
-        "/images/forest.webp",
-        "/images/sunset.webp",
-        "/images/town.webp",
-        "/images/beach.webp"
-    ]
 
     return(
         <section className="w-full relative h-[500dvh]" ref={sectionRef}>
@@ -92,9 +62,9 @@ export default function CircularStack(){
                     <div 
                         ref={(el) => { cardsRef.current[index] = el }}
                         className='absolute opacity-0 h-95 w-85' 
-                        key={item + index}
+                        key={item.id + `${index}`}
                     >
-                        <img src={item} className='w-full h-full object-cover rounded-xl overflow-hidden' loading='lazy' alt=""/>
+                        <img src={item.img} className='w-full h-full object-cover rounded-xl overflow-hidden' loading='lazy' alt={item.alt}/>
                     </div>
                 ))}
             </div>

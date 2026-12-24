@@ -8,6 +8,8 @@ import Header from './components/header/header'
 import AnimatedTransition from './components/animatedtransition/animatedtransition'
 import Loader from './components/loader/loader'
 import Footer from './components/footer/footer'
+import GalleryPage from './pages/gallerypage'
+import ErrorPage from './pages/errorpage'
 
 function App() {
   const [isDesktop, setIsDesktop] = useState(window.innerWidth > 1024)
@@ -51,7 +53,7 @@ function App() {
   };
     
   return (
-    <>
+    <div className='bg-neutral-200'>
       <ScrollToTop />
       {isLoading && 
         <Loader
@@ -69,17 +71,20 @@ function App() {
         pathname={pathname}
       />
       <Routes>
-        <Route path='/' element={<HomePage isDesktop={isDesktop} displayMode={displayMode} setDisplayMode={setDisplayMode} navigateWithTransition={navigateWithTransition}/>}/>
+        <Route path='/' element={<HomePage isDesktop={isDesktop} displayMode={displayMode} setDisplayMode={setDisplayMode} navigateWithTransition={navigateWithTransition} />}/>
         <Route path='/animations/:slug' element={<DemoPage />}/>
+        <Route path='/gallery' element={<GalleryPage navigateWithTransition={navigateWithTransition}/>}/>
+        <Route path='*' element={<ErrorPage navigateWithTransition={navigateWithTransition} isDesktop={isDesktop}/>}/>
       </Routes>
       {pathname === "/" &&
         <Footer />
       }
-    </>
+    </div>
   )
 }
 
 export default App
 
-// animer le site
-// faire un footer
+// remplacer les images par picture avec plusieurs tailles pour perf mobile
+// faire menu
+// refaire loader et transition

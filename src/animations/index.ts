@@ -22,6 +22,8 @@ import rotatingSlider from "./rotatingslider/meta";
 import RotatingSlider from "./rotatingslider/rotatingslider";
 import rotatingSphere from "./rotatingsphere/meta";
 import RotatingSphere from "./rotatingsphere/rotatingsphere";
+import slidesWipe from "./slideswipe/meta";
+import SlidesWipe from "./slideswipe/slideswipe";
 import svgHoverCards from "./svghovercards/meta";
 import SvgHoverCards from "./svghovercards/svghovercards";
 
@@ -76,5 +78,9 @@ export const animations = [
     {
         ...marquee,
         component: Marquee,
+    },
+    {
+        ...slidesWipe,
+        component: SlidesWipe,
     }
 ]

@@ -3,7 +3,6 @@ import Gallery from "../components/gallery/gallery";
 import FluidCursor from "../components/fluidcursor/fluidcursor";
 import { useRef } from "react";
 import VerticalLoop from "../components/verticalloop/verticalloop";
-import { useGSAP } from "@gsap/react";
 import MobileCard from "../components/mobilecard/mobilecard";
 
 type Props = {
@@ -17,22 +16,42 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
     const sectionRef= useRef<HTMLElement>(null)
     const mobileContainerRef = useRef<HTMLDivElement>(null)
 
-    useGSAP(() => {
-        if (isDesktop || !mobileContainerRef.current) return
-
-
-    })
-
     return(
         <main
-            className='bg-neutral-200 flex flex-col gap-25 lg:flex-row lg:w-full lg:h-dvh lg overflow-hidden'
+            className='flex flex-col gap-25 lg:flex-row lg:w-full lg:h-dvh lg overflow-hidden relative'
         >
+            <div className="h-dvh w-full fixed top-0 left-0">
+                <div className='h-full w-px bg-neutral-400/25 absolute left-5 top-0'>
+
+                </div>
+                <div className='h-full w-px bg-neutral-400/25 absolute right-5 top-0'>
+
+                </div>
+                <div className='h-full w-px bg-neutral-400/25 absolute left-[25%] top-0'>
+
+                </div>
+                <div className='h-full w-px bg-neutral-400/25 absolute left-[35%] top-0'>
+
+                </div>
+                <div className='h-full w-px bg-neutral-400/25 absolute right-[25%] top-0'>
+
+                </div>
+                <div className='h-full w-px bg-neutral-400/25 absolute right-[35%] top-0'>
+
+                </div>
+                <div className='h-px w-full bg-neutral-400/25 absolute left-0 top-15'>
+
+                </div>
+                <div className='h-px w-full bg-neutral-400/25 absolute left-0 bottom-17.5'>
+
+                </div>
+            </div>
             <section className='w-full h-full p-5 flex flex-col gap-5 justify-center lg:w-[40%]' ref={sectionRef}>
                 <div className='w-full flex flex-col gap-5 pt-20 lg:pt-0'>
                     <p className="uppercase font-semibold">
                         Motion & Interactive
                     </p>
-                    <h2 className='flex flex-col text-4xl md:text-6xl lg:text-7xl xl:text-[85px] font-black uppercase leading-n font-[inter]'>
+                    <h2 className='flex flex-col text-4xl md:text-6xl lg:text-7xl xl:text-[85px] font-extrabold uppercase font-[inter]'>
                         <span className="hero-title flex flex-nowrap">
                             {"Creative".split('').map((letter, index) => (
                                 <span key={letter + index} className="letter inline-block">
@@ -53,6 +72,16 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                         Discover fluid animations, playful transitions and unique digital experiences 
                         designed to bring ideas to life.
                     </p>
+                    <button onClick={() => navigateWithTransition("/gallery")} className="uppercase z-200 w-fit text-xs font-semibold group relative overflow-hidden cursor-pointer border">
+                        <span className="relative flex gap-2 items-center group-hover:-translate-y-full duration-300 px-5 py-2.5">
+                            <span className="inline-block duration-300">Explore Showcase</span>
+                            <img src="/icons/arrow-down-long-solid.png" className="h-2.5 w-2.5 -rotate-135" alt="" />
+                        </span>
+                        <span className="absolute top-full left-0 flex gap-2 items-center group-hover:-translate-y-full duration-300 px-5 py-2.5">
+                            <span className="inline-block duration-300">Explore Showcase</span>
+                            <img src="/icons/arrow-down-long-solid.png" className="h-2.5 w-2.5 -rotate-135" alt="" />
+                        </span>
+                    </button>
                 </div>
                 <div className="absolute bottom-5 left-5 hidden gap-5 lg:flex z-10">
                     <a href="https://www.florian-sendra.dev/" target="_blank" className="group">
@@ -81,11 +110,14 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                                 navigateWithTransition={navigateWithTransition}
                             />
                         :
-                            <VerticalLoop />
+                            <VerticalLoop 
+                                navigateWithTransition={navigateWithTransition}
+                            />
                         }
                         <div className="absolute bottom-5 right-5 flex gap-5">
                             <button 
                                 className="flex flex-col gap-0.5 h-4 w-4 cursor-pointer duration-300" 
+                                type="button"
                                 onClick={() => setDisplayMode("slider")} 
                                 aria-label="Switch to slider view"
                                 style={{
@@ -104,6 +136,7 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                             </button>
                             <button 
                                 className="h-4 w-4 relative grid-cols-3 grid grid-rows-3 gap-px cursor-pointer duration-300" 
+                                type="button"
                                 onClick={() => setDisplayMode("grid")} 
                                 aria-label="Switch to grid view"
                                 style={{

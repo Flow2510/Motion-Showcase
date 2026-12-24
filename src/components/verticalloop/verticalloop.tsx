@@ -1,9 +1,12 @@
 import { useEffect, useRef } from "react";
-import { NavLink } from "react-router-dom";
 import { animations } from "../../animations";
 import gsap from "gsap";
 
-export default function VerticalLoop() {
+type VerticalLoopProps = {
+    readonly navigateWithTransition: (path: string) => void
+}
+
+export default function VerticalLoop({ navigateWithTransition } : VerticalLoopProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -258,21 +261,22 @@ export default function VerticalLoop() {
       className="fixed top-0 left-0 h-dvh w-full p-8 text-white touch-none select-none cursor-grab active:cursor-grabbing"
     >
       <div className="absolute top-0 left-1/2 flex h-full w-1/2 items-center">
-        <div className="h-full w-3/4">
+        <div className="h-full w-4/6">
           <div
             ref={containerRef}
-            className="relative flex h-full w-full flex-col items-center overflow-hidden gap-15"
+            className="relative flex h-full w-full flex-col items-center gap-15"
           >
             {animations.map((item) => (
               <div
                 key={item.id}
-                className="vertical-item flex aspect-video w-full shrink-0 items-center justify-center overflow-hidden bg-neutral-700"
+                className="vertical-item flex aspect-video w-full shrink-0 items-center justify-center overflow-hidden bg-neutral-700 rounded-lg shadow-2xl border border-neutral-300"
               >
                 <div className="h-full w-full overflow-hidden">
-                  <NavLink
-                    to={`/animations/${item.name}`}
+                  <button
+                    type="button"
+                    onClick={() => navigateWithTransition(`/animations/${item.name}`)}
                     draggable={false}
-                    className="block h-full w-full"
+                    className="block h-full w-full cursor-pointer group relative"
                   >
                     <img
                       src={item.image}
@@ -280,7 +284,17 @@ export default function VerticalLoop() {
                       draggable={false}
                       className="h-full w-full object-cover"
                     />
-                  </NavLink>
+                    <div className="absolute inset-0 backdrop-blur-sm flex items-center gap-1 justify-center text-neutral-950 opacity-0 group-hover:opacity-100 duration-300">
+                      <div className="flex gap-1 items-center border px-5 py-2.5">
+                        <span className="">
+                          {item.title}
+                        </span>
+                        <span>
+                          <img src="/icons/arrow-down-long-solid.png" className="h-3.5 w-3.5 -rotate-135" alt="" />
+                        </span>
+                      </div>
+                    </div>
+                  </button>
                 </div>
               </div>
             ))}
