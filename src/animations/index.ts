@@ -22,6 +22,8 @@ import rotatingSlider from "./rotatingslider/meta";
 import RotatingSlider from "./rotatingslider/rotatingslider";
 import rotatingSphere from "./rotatingsphere/meta";
 import RotatingSphere from "./rotatingsphere/rotatingsphere";
+import sectionSlide from "./sectionslide/meta";
+import SectionSlide from "./sectionslide/sectionslide";
 import slidesWipe from "./slideswipe/meta";
 import SlidesWipe from "./slideswipe/slideswipe";
 import svgHoverCards from "./svghovercards/meta";
@@ -82,5 +84,9 @@ export const animations = [
     {
         ...slidesWipe,
         component: SlidesWipe,
+    },
+    {
+        ...sectionSlide,
+        component: SectionSlide,
     }
 ]

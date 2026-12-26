@@ -47,7 +47,7 @@ export default function ErrorPage({ navigateWithTransition, isDesktop } : ErrorP
                     <p className='max-w-100 tracking-tight leading-5 text text-center'>
                         Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium natus, iste ipsum ex illo voluptates quo inventore magnam dolorum perferendis, molestiae veniam.
                     </p>
-                    <button onClick={() => navigateWithTransition("/")} className="uppercase z-200 w-fit text-xs font-semibold group relative overflow-hidden cursor-pointer border">
+                    <button onClick={() => navigateWithTransition("/")} className="bg-neutral-200 uppercase z-200 w-fit text-xs font-semibold group relative overflow-hidden cursor-pointer border">
                         <span className="relative flex gap-2 items-center group-hover:-translate-y-full duration-300 px-5 py-2.5">
                             <span className="inline-block duration-300">Back to Home</span>
                             <img src="/icons/arrow-down-long-solid.png" className="h-2.5 w-2.5 -rotate-135" alt="" />

@@ -72,7 +72,7 @@ export default function HomePage({ isDesktop, displayMode, setDisplayMode, navig
                         Discover fluid animations, playful transitions and unique digital experiences 
                         designed to bring ideas to life.
                     </p>
-                    <button onClick={() => navigateWithTransition("/gallery")} className="uppercase z-200 w-fit text-xs font-semibold group relative overflow-hidden cursor-pointer border">
+                    <button onClick={() => navigateWithTransition("/gallery")} className="uppercase z-200 w-fit text-xs bg-neutral-200 font-semibold group relative overflow-hidden cursor-pointer border">
                         <span className="relative flex gap-2 items-center group-hover:-translate-y-full duration-300 px-5 py-2.5">
                             <span className="inline-block duration-300">Explore Showcase</span>
                             <img src="/icons/arrow-down-long-solid.png" className="h-2.5 w-2.5 -rotate-135" alt="" />
