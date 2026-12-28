@@ -1,9 +1,8 @@
 type ErrorPageType = {
     readonly navigateWithTransition: (path: string) => void;
-    readonly isDesktop: boolean;
 }
 
-export default function ErrorPage({ navigateWithTransition, isDesktop } : ErrorPageType){
+export default function ErrorPage({ navigateWithTransition } : ErrorPageType){
     return(
         <main className="h-dvh w-full flex items-center justify-center">
             <div className="h-dvh w-full fixed top-0 left-0">

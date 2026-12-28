@@ -73,8 +73,8 @@ function App() {
       <Routes>
         <Route path='/' element={<HomePage isDesktop={isDesktop} displayMode={displayMode} setDisplayMode={setDisplayMode} navigateWithTransition={navigateWithTransition} />}/>
         <Route path='/animations/:slug' element={<DemoPage />}/>
-        <Route path='/gallery' element={<GalleryPage navigateWithTransition={navigateWithTransition}/>}/>
-        <Route path='*' element={<ErrorPage navigateWithTransition={navigateWithTransition} isDesktop={isDesktop}/>}/>
+        <Route path='/gallery' element={<GalleryPage navigateWithTransition={navigateWithTransition} />}/>
+        <Route path='*' element={<ErrorPage navigateWithTransition={navigateWithTransition} />}/>
       </Routes>
       {pathname === "/" &&
         <Footer />

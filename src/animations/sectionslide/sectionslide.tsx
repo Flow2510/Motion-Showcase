@@ -18,19 +18,17 @@ export default function SectionSlide(){
     const circumference = 2 * Math.PI * radius
     const stroke = isDesktop ? 10 : 6
 
-    const step1pourcentage = 65
-
-    // step-3 calcul
-    
+    const step1pourcentage = 65    
 
     useEffect(() => {
-        const lenis = new Lenis({
-            autoRaf: true
-        })
-
+        const lenis = new Lenis()
         lenis.on("scroll", ScrollTrigger.update)
+        const raf = (time: number) => lenis.raf(time * 1000)
+        gsap.ticker.add(raf)
+        gsap.ticker.lagSmoothing(0)
 
         return () => {
+            gsap.ticker.remove(raf)
             lenis.destroy()
         }
     }, [])
@@ -42,15 +40,11 @@ export default function SectionSlide(){
             scale: 0.5
         })
 
-        gsap.set([".container-step-1-title", ".container-step-1-word"], {
-            yPercent: 100
-        })
-
-        gsap.set(".circle-container", {
+        gsap.set([".circle-container", ".step-3-box"], {
             rotateZ: -90
         })
 
-        gsap.set(".step-2-line", {
+        gsap.set([".step-2-line",".step-3-line"], {
             scaleY: 0
         })
 
@@ -59,11 +53,30 @@ export default function SectionSlide(){
             scaleX: 0
         })
 
+        const splitStep1 = new SplitText(".step-1-paragraph", {
+            type: "lines",
+            mask: "lines",
+        })
+        
+        const splitStep2 = new SplitText(".step-2-paragraph", {
+            type: "lines",
+            mask: "lines"
+        })
+
+        const splitStep3 = new SplitText(".step-3-paragraph", {
+            type: "lines",
+            mask: "lines"
+        })
+
+        gsap.set([splitStep1.lines, splitStep2.lines, splitStep3.lines, '.step-3-title', ".container-step-1-title", ".container-step-1-word"], {
+            yPercent: 100,
+        })
+
         const tl = gsap.timeline({
             scrollTrigger:{
                 trigger: sectionRef.current,
                 start: "top top",
-                end: "+=8000",
+                end: "+=10000",
                 pin: true,
                 scrub: true
             }
@@ -77,8 +90,9 @@ export default function SectionSlide(){
             yPercent: 0,
         })
 
-        tl.to(".container-step-1-word", {
+        tl.to(splitStep1.lines, {
             yPercent: 0,
+            stagger: 0.1
         }, "<30%")
 
         tl.to(".circle-container", {
@@ -93,7 +107,7 @@ export default function SectionSlide(){
         }, "<")
 
         tl.to(".progress-circle", {
-            strokeDashoffset: 251.2 * ((100 - step1pourcentage) / 100),
+            strokeDashoffset: circumference * ((100 - step1pourcentage) / 100),
             duration: 0.5,
             ease: "power2.out"
         }, "<5%")
@@ -118,6 +132,11 @@ export default function SectionSlide(){
             stagger: 0.1
         }, "<50%")
 
+        tl.to(splitStep2.lines, {
+            yPercent: 0,
+            stagger: 0.1
+        }, "<")
+
         tl.to(".step-2-number", {
             opacity: 1,
             stagger: 0.1
@@ -134,6 +153,33 @@ export default function SectionSlide(){
         tl.to(".container-step-2 .inner", {
             yPercent: 100,
         }, "<")
+
+        tl.to(".step-3-info", {
+            opacity: 1,
+            scale: 1
+        })
+
+        tl.to(".step-3-box", {
+            rotateZ: 0,
+            duration: 2.5
+        })
+        tl.to(".step-3-line", {
+            scaleY: 1,
+            stagger: 0.1
+        }, "<")
+        tl.to(".step-3-dot", {
+            scale: 1,
+            stagger: 0.1
+        }, "-=0.9")
+
+        tl.to(".step-3-title", {
+            yPercent: 0
+        }, "<")
+
+        tl.to(splitStep3.lines, {
+            yPercent: 0,
+            stagger: 0.1
+        }, "<70%")
         
         tl.to(".slide-container", {
             scale: 0,
@@ -146,24 +192,62 @@ export default function SectionSlide(){
 
         tl.to(".title", {
             yPercent: -100
-        }, "-=1.6*")
+        }, "-=1.6")
     }, { scope: sectionRef })
 
     return(
         <section className="h-dvh w-full relative overflow-hidden" ref={sectionRef}>
             <div className="slide-container h-full w-full overflow-hidden">
 
+                {/* step 3 */}
                 <div className="container-step-3 overflow-hidden absolute top-0 left-0 w-full h-full">
                     <div className="outter w-full h-full relative">
                         <div className="inner h-full w-full">
                             <img src="/images/forest2.webp" className="w-full h-full object-cover" alt="" />
                         </div>
-                        <div className="absolute top-0 left-0 h-full w-full">
-                            
+                        <div className="absolute top-0 left-0 h-full w-full flex items-center justify-center">
+                            <div className="step-3-box h-50 relative">
+                                {Array.from({ length: 10 }, (_, index) => (
+                                    <div
+                                        key={index}
+                                        className="w-px h-25 absolute origin-bottom step-3-line"
+                                        style={{
+                                            backgroundColor: index > 6 ? "#737373" : "#bbf451",
+                                            transform: `rotate(${index * (360 / 10)}deg)`,
+                                        }}
+                                    >
+                                        <div className="relative h-full w-full">
+                                            <div className="absolute top-0 left-1/2 h-5 w-5 rounded-full -translate-1/2 step-3-dot scale-0"
+                                                style={{
+                                                    backgroundColor: index > 6 ? "#737373" : "#bbf451"
+                                                }}
+                                            >
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="absolute top-1/2 left-1/2 -translate-1/2">
+                                <span className="p-2 bg-lime-300 rounded-full text-neutral-950 opacity-0 step-3-info">7/10</span>
+                            </div>
+                        </div>
+                        <div className="absolute bottom-0 left-0 p-5 w-full flex flex-col gap-2.5 items-center text-center">
+                            <h3 className="text-lime-300 text-3xl font-[bricolage_grotesque] flex flex-col items-center overflow-hidden w-full">
+                                <span className="step-3-title inline-block">
+                                    About 7 in 10
+                                </span>
+                            </h3>
+                            <p className="flex flex-col text-xl lg:text-2xl font-serif text-center max-w-100 gap-1">
+                                <span className="justify-center flex gap-1.5 flex-wrap leading-[125%] step-3-paragraph">
+                                    Voluptas culpa porro dolorum magni rem quos ullam iure laboriosam, eaque veritatis sequi consequuntur ?
+                                </span>
+                            </p>
                         </div>
                     </div>
                 </div>
 
+                {/* step 2 */}
                 <div className="container-step-2 overflow-hidden absolute top-0 left-0 w-full h-full">
                     <div className="outter w-full h-full relative">
                         <div className="inner h-full w-full">
@@ -181,7 +265,7 @@ export default function SectionSlide(){
                                             40%
                                         </span>
                                     </div>
-                                    <p className="absolute top-1/2 right-1 -translate-y-1/2 text-xs overflow-hidden">
+                                    <p className="absolute top-1/2 right-1 -translate-y-1/2 text-xs md:text-sm lg:text-lg overflow-hidden">
                                         <span className="step-2-text translate-y-full inline-block">
                                             Lorem
                                         </span>
@@ -193,7 +277,7 @@ export default function SectionSlide(){
                                             60%
                                         </span>
                                     </div>
-                                    <p className="absolute top-1/2 right-1 -translate-y-1/2 text-xs overflow-hidden">
+                                    <p className="absolute top-1/2 right-1 -translate-y-1/2 text-xs md:text-sm lg:text-lg overflow-hidden">
                                         <span className="step-2-text translate-y-full inline-block">
                                             Ipsum
                                         </span>
@@ -207,7 +291,7 @@ export default function SectionSlide(){
                                             70%
                                         </span>
                                     </div>
-                                    <p className="absolute top-1/2 left-1 -translate-y-1/2 text-xs overflow-hidden">
+                                    <p className="absolute top-1/2 left-1 -translate-y-1/2 text-xs md:text-sm lg:text-lg overflow-hidden">
                                         <span className="step-2-text translate-y-full inline-block">
                                             Dolor
                                         </span>
@@ -219,7 +303,7 @@ export default function SectionSlide(){
                                             90%
                                         </span>
                                     </div>
-                                    <p className="absolute top-1/2 left-1 -translate-y-1/2 text-xs overflow-hidden">
+                                    <p className="absolute top-1/2 left-1 -translate-y-1/2 text-xs md:text-sm lg:text-lg overflow-hidden">
                                         <span className="step-2-text translate-y-full inline-block">
                                             Elit
                                         </span>
@@ -228,19 +312,20 @@ export default function SectionSlide(){
                             </div>
                         </div>
 
-                        <div className="absolute bottom-5 left-0 p-5 flex flex-col gap-5 lg:p-10 items-center">
-                            <p className="flex flex-col text-xl lg:text-2xl font-serif text-center max-w-100 gap-1 ">
-                                <span className="justify-center flex gap-1.5 flex-wrap leading-[125%] step-2-text">
+                        <div className="absolute bottom-5 left-0 p-5 flex flex-col gap-5 lg:p-10 items-center w-full">
+                            <p className="flex flex-col text-xl lg:text-2xl font-serif text-center max-w-100 gap-1">
+                                <span className="justify-center flex gap-1.5 flex-wrap leading-[125%] step-2-paragraph">
                                     Consequatur tenetur nam deleniti explicabo, ab quas sunt corporis.
                                 </span>
-                                <span className="justify-center flex gap-1.5 flex-wrap leading-[125%] step-2-text">
+                                <span className="justify-center flex gap-1.5 flex-wrap leading-[125%] step-2-paragraph">
                                     Alias dolorum delectus nesciunt error enim aperiam ad tenetur.
                                 </span>
                             </p>
                         </div>
                     </div>
                 </div>
-                
+
+                {/* step 1 */}
                 <div className="container-step-1 overflow-hidden absolute top-0 left-0 w-full h-full">
                     <div className="outter w-full h-full relative">
                         <div className="inner h-full w-full">
@@ -287,33 +372,21 @@ export default function SectionSlide(){
                                         strokeDasharray={circumference}
                                         strokeDashoffset={circumference}
                                     />
-                                </svg>                                                                
+                                </svg>
                             </div>
-                        </div>
-                        <div className="absolute bottom-5 left-0 p-5 flex flex-col gap-1.5 lg:p-10 items-center">
+                        </div>                        
+                        <div className="absolute bottom-5 left-0 p-5 flex flex-col gap-1.5 lg:p-10 items-center w-full">
                             <h3 className="text-[32px] overflow-hidden font-semibold">
                                 <span className="inline-block container-step-1-title text-lime-300">
-                                    {`${step1pourcentage}%`} <i>of</i> Forest
+                                    {`${step1pourcentage}%`} <i>of</i> Lorem
                                 </span>
                             </h3>
-                            <p className="flex flex-col text-sm font-serif">
-                                <span className="overflow-hidden justify-center flex gap-1.5 flex-wrap leading-[125%]">
-                                    {"Sit amet consectetur adipisicing elit.".split(" ").map((word, index) => (
-                                        <span className="overflow-hidden" key={word + index}>
-                                            <span className="inline-block container-step-1-word">
-                                                {word}
-                                            </span>
-                                        </span>
-                                    ))}
+                            <p className="flex flex-col text-xl lg:text-2xl font-serif">
+                                <span className="overflow-hidden justify-center flex gap-1.5 flex-wrap leading-[125%] step-1-paragraph text-center">
+                                    Sit amet consectetur adipisicing elit.
                                 </span>
-                                <span className="overflow-hidden flex justify-center gap-x-1.5 flex-wrap leading-[125%]">
-                                    {"Similique quia reiciendis dignissimos rem eligendi.".split(" ").map((word, index) => (
-                                        <span className="overflow-hidden" key={word + index}>
-                                            <span className="inline-block container-step-1-word">
-                                                {word}
-                                            </span>
-                                        </span>
-                                    ))}
+                                <span className="overflow-hidden flex justify-center gap-x-1.5 flex-wrap leading-[125%] step-1-paragraph text-center">
+                                    Similique quia reiciendis dignissimos rem eligendi.
                                 </span>
                             </p>
                         </div>

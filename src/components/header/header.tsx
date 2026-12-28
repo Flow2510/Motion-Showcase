@@ -27,7 +27,7 @@ export default function Header({ navigateWithTransition, pathname } : HeaderProp
                 </div>
             </button>
             {pathname !== "/" && pathname !== "/gallery" &&
-                <div className="flex gap-5">
+                <div className="gap-5 hidden lg:flex">
                     <button
                         type="button"
                         className="cursor-pointer overflow-hidden relative group text-sm"
@@ -57,7 +57,7 @@ export default function Header({ navigateWithTransition, pathname } : HeaderProp
             {pathname === "/gallery" &&
                 <button
                     type="button"
-                    className="cursor-pointer overflow-hidden relative group"
+                    className="cursor-pointer overflow-hidden relative group hidden lg:flex"
                     onClick={() => navigateWithTransition('/')}
                 >
                     <span className="group-hover:-translate-y-full inline-block duration-300">
