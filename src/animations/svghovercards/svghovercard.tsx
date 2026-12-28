@@ -13,6 +13,22 @@ type CardProps = {
     }
 }
 
+function lightenColor(hex : string, amount = 0.8) {
+  const num = Number.parseInt(hex.replace('#', ''), 16);
+
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+
+  const newR = Math.round(r + (255 - r) * amount);
+  const newG = Math.round(g + (255 - g) * amount);
+  const newB = Math.round(b + (255 - b) * amount);
+
+  return `#${[newR, newG, newB]
+    .map(v => v.toString(16).padStart(2, '0'))
+    .join('')}`;
+}
+
 export default function SvgHoverCard({ item }: CardProps) {
     const cardRef = useRef<HTMLElement>(null);
     const tlRef = useRef<gsap.core.Timeline | null>(null);
@@ -93,7 +109,7 @@ export default function SvgHoverCard({ item }: CardProps) {
     return(
         <article 
             ref={cardRef}
-            className='w-full h-full relative overflow-hidden card-container flex flex-col justify-end cursor-pointer p-5 max-w-100 md:max-w-none m-auto aspect-1/0.75' 
+            className='w-full h-full relative overflow-hidden card-container flex flex-col justify-end cursor-pointer p-5 max-w-100 md:max-w-none m-auto aspect-1/0.75 shadow' 
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >
@@ -114,7 +130,7 @@ export default function SvgHoverCard({ item }: CardProps) {
                 <svg width="2250" aria-hidden='true' height="2535" viewBox="0 0 2250 2535" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path 
                         d="M1661.28 2255.51C1661.28 2255.51 2311.09 1960.37 2111.78 1817.01C1944.47 1696.67 718.456 2870.17 499.781 2255.51C308.969 1719.17 2457.51 1613.83 2111.78 963.512C1766.05 313.198 427.949 2195.17 132.281 1455.51C-155.219 736.292 2014.78 891.514 1708.78 252.012C1437.81 -314.29 369.471 909.169 132.281 566.512C18.1772 401.672 244.781 193.012 244.781 193.012" 
-                        stroke="#fafafa" 
+                        stroke={lightenColor(item.color)}
                         strokeWidth="200" 
                         strokeLinecap="round"
                     />

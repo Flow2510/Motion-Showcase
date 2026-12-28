@@ -44,11 +44,13 @@ function App() {
     setIsTransitioning(true);
 
     setTimeout(() => {
-      navigate(path);
-
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 500);
+      void (async () => {
+        try {
+          await navigate(path);
+        } finally {
+          setTimeout(() => setIsTransitioning(false), 500);
+        }
+      })();
     }, 450);
   };
     
