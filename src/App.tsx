@@ -74,7 +74,7 @@ function App() {
       />
       <Routes>
         <Route path='/' element={<HomePage isDesktop={isDesktop} displayMode={displayMode} setDisplayMode={setDisplayMode} navigateWithTransition={navigateWithTransition} />}/>
-        <Route path='/animations/:slug' element={<DemoPage />}/>
+        <Route path='/animations/:slug' element={<DemoPage navigateWithTransition={navigateWithTransition}/>}/>
         <Route path='/gallery' element={<GalleryPage navigateWithTransition={navigateWithTransition} />}/>
         <Route path='*' element={<ErrorPage navigateWithTransition={navigateWithTransition} />}/>
       </Routes>
@@ -86,7 +86,3 @@ function App() {
 }
 
 export default App
-
-// remplacer les images par picture avec plusieurs tailles pour perf mobile
-// faire menu
-// refaire loader et transition

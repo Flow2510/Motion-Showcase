@@ -1,3 +1,5 @@
+import AnimatedCta from "./animatedcta/animatedcta";
+import animatedCta from "./animatedcta/meta";
 import Bento from "./bento/bento";
 import bento from "./bento/meta";
 import CardsFlowing from "./cardsflowing/cardsflowing";
@@ -88,5 +90,9 @@ export const animations = [
     {
         ...sectionSlide,
         component: SectionSlide,
+    },
+    {
+        ...animatedCta,
+        component: AnimatedCta
     }
 ]
