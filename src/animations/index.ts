@@ -24,6 +24,8 @@ import rotatingSlider from "./rotatingslider/meta";
 import RotatingSlider from "./rotatingslider/rotatingslider";
 import rotatingSphere from "./rotatingsphere/meta";
 import RotatingSphere from "./rotatingsphere/rotatingsphere";
+import scrollGallery from "./scrollgallery/meta";
+import ScrollGallery from "./scrollgallery/scrollgallery";
 import sectionSlide from "./sectionslide/meta";
 import SectionSlide from "./sectionslide/sectionslide";
 import slidesWipe from "./slideswipe/meta";
@@ -42,7 +44,7 @@ export const animations = [
     },
     {
         ...cardsFlowing,
-        component: CardsFlowing
+        component: CardsFlowing,
     }, 
     {
         ...imageScrollFlow,
@@ -93,6 +95,9 @@ export const animations = [
     },
     {
         ...animatedCta,
-        component: AnimatedCta
+        component: AnimatedCta,
+    },{
+        ...scrollGallery,
+        component: ScrollGallery,
     }
 ]
