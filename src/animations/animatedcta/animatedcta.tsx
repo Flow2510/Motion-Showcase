@@ -147,7 +147,7 @@ export default function AnimatedCta(){
                     </div>
                     <div className="absolute top-0 left-0 flex justify-center w-full lg:flex-1 lg:flex lg:justify-center lg:relative" ref={imagesContainerRef}>
                         <div className="flex flex-col gap-10">
-                            {data.slice(0, 5).map((item, index) => (
+                            {data.slice(0, 5).map((item) => (
                                 <div className="h-40 w-30 lg:h-60 lg:w-45 image" key={item.id}>
                                     <img src={item.img} className="h-full w-full object-cover" alt="" />
                                 </div>

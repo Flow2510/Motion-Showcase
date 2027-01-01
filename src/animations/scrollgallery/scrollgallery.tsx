@@ -82,7 +82,7 @@ export default function ScrollGallery(){
         })
 
         cards.forEach((card, index) => {
-            const start = index * 1.5
+            const start = index * 1
 
             tl.to(card, {
                 scale: 2.5,
@@ -91,13 +91,11 @@ export default function ScrollGallery(){
                 ease: "none",
             }, start)
 
-            // Maintient l'opacité pendant 0.5
             tl.to(card, {
                 opacity: 1,
                 duration: 0.5
             }, start + 1)
 
-            // Puis disparaît
             tl.to(card, {
                 opacity: 0,
                 duration: 0.5,

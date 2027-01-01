@@ -99,5 +99,5 @@ export const animations = [
     },{
         ...scrollGallery,
         component: ScrollGallery,
-    }
+    },
 ]
