@@ -32,6 +32,8 @@ import slidesWipe from "./slideswipe/meta";
 import SlidesWipe from "./slideswipe/slideswipe";
 import svgHoverCards from "./svghovercards/meta";
 import SvgHoverCards from "./svghovercards/svghovercards";
+import textAnimations from "./textanimations/meta";
+import TextAnimations from "./textanimations/textanimations";
 
 export const animations = [
     {
@@ -99,5 +101,8 @@ export const animations = [
     },{
         ...scrollGallery,
         component: ScrollGallery,
-    },
+    },{
+        ...textAnimations,
+        component: TextAnimations
+    }
 ]
