@@ -11,7 +11,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Cylinder() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const [demo, setDemo] = useState('Tube Text')
+    const [demo, setDemo] = useState('Cylinder Text')
     const lenisRef = useRef<Lenis | null>(null)
 
     const demoList = [
